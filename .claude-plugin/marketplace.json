@@ -1,0 +1,13 @@
+{
+  "name": "devflow",
+  "owner": {
+    "name": "Wesley Koch"
+  },
+  "plugins": [
+    {
+      "name": "devflow",
+      "source": "./",
+      "description": "Fluxos feature-flow, fix-flow e chore-flow com 5 agentes (planejar, construir, testar, revisar, explicar)."
+    }
+  ]
+}

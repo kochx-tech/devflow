@@ -1,0 +1,10 @@
+{
+  "name": "devflow",
+  "version": "1.0.0",
+  "description": "Fluxos de desenvolvimento com agentes para o Claude Code: feature-flow, fix-flow e chore-flow, com planejamento, construção, testes, review e professor, escolhendo o modelo mais barato que dá conta.",
+  "author": {
+    "name": "Wesley Koch"
+  },
+  "license": "MIT",
+  "keywords": ["workflow", "agents", "code-review", "testing", "pull-request", "subagents"]
+}
