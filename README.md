@@ -40,15 +40,15 @@ Não sabe qual escolher? Se consegue escrever os critérios de aceite sozinho, `
 ### Opção A: plugin (recomendada, o time recebe atualizações)
 No Claude Code:
 ```
-/plugin marketplace add <dono>/<repositorio>
+/plugin marketplace add kochx-tech/devflow
 /plugin install devflow@devflow
 ```
 Reinicie o Claude Code. Dependendo da versão, os comandos podem aparecer com prefixo do plugin (`/devflow:feature-flow`). Confira com `/skills`.
 
 ### Opção B: copiar para `~/.claude` (global) ou para o projeto
 ```bash
-git clone https://github.com/<dono>/<repositorio>.git
-cd <repositorio>
+git clone https://github.com/kochx-tech/devflow.git
+cd devflow
 ./install.sh              # global, vale para todos os projetos
 ./install.sh --project    # só no projeto atual (rode na raiz do projeto)
 ./install.sh --uninstall  # remove
