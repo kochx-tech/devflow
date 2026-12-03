@@ -1,76 +1,128 @@
-# DevFlow
+<p align="center">
+  <img src="assets/banner.png" alt="DevFlow — fluxos de desenvolvimento com agentes, por KochX Technologies" width="100%">
+</p>
 
-Fluxos de desenvolvimento com agentes para o [Claude Code](https://claude.com/claude-code). Três comandos, cinco etapas, modelo escolhido pelo custo: barato quando dá, caro só quando precisa.
+<p align="center">
+  <img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-0B0B0A?style=flat-square">
+  <img alt="Claude Code" src="https://img.shields.io/badge/para-Claude%20Code-0B0B0A?style=flat-square">
+  <img alt="Versão 1.0.0" src="https://img.shields.io/badge/vers%C3%A3o-1.0.0-0B0B0A?style=flat-square">
+  <img alt="Documentação em português" src="https://img.shields.io/badge/docs-portugu%C3%AAs-0B0B0A?style=flat-square">
+</p>
+
+<p align="center">
+  <b>Cinco agentes. Três fluxos. O modelo mais barato que dá conta de cada etapa.</b><br>
+  Planeja, constrói, testa, revisa e explica. Você aprova o que importa.
+</p>
+
+---
+
+## `>_` Em 30 segundos
 
 ```
 /feature-flow   feature com discovery claro, tarefa grande
 /fix-flow       correção de bug, com testes e review pesados
-/chore-flow     pedido vago, pouca informação, precisa descobrir antes de construir
+/chore-flow     pedido vago, pouca informação: descobre antes de construir
 ```
 
-## Como funciona (resumo)
+<p align="center">
+  <img src="assets/flow.gif" alt="Animação do fluxo: planejar, construir, testar, revisar e explicar, com loops de correção" width="100%">
+</p>
 
-```
- 1. Planejar  ──►  2. Construir  ──►  3. Testar  ──►  4. Revisar  ──►  5. Explicar
-   (você +          (df-builder)       (df-tester)     (df-reviewer)    (df-teacher)
-   df-plan-            ▲                  │                │
-   validator)          └──── falhas ──────┘                │
-                       └────────── achados BLOCKER/MAJOR ──┘
-```
+Falhou no teste ou o revisor achou um problema grave? O trabalho volta ao construtor e o fluxo segue. No máximo 3 ciclos. Depois disso, ele para e pergunta a você.
 
-- **Planejar:** conversa com você na sessão principal, escreve `.devflow/plan.md` e um validador confere o plano contra o código real antes de você aprovar.
-- **Construir:** cria a branch, implementa, abre a PR e mantém a descrição atualizada.
-- **Testar:** propõe os testes, **pede sua permissão**, executa só o que você aprovar e documenta na PR.
-- **Revisar:** code review criterioso, achados classificados por severidade.
-- **Explicar:** o "professor" explica a solução na visão técnica e na visão para o usuário final.
-- **Loops:** erro no teste ou BLOCKER/MAJOR no review voltam ao construtor e o fluxo segue. Limite de 3 ciclos.
+---
 
-## Qual fluxo usar
+## `>_` Qual fluxo usar
 
-| Situação | Comando | Onde o custo vai |
-|---|---|---|
-| Tenho a US/spec clara e quero construir | `/feature-flow` | Plano detalhado (opus) e execução barata (haiku) |
-| Tem um bug para corrigir | `/fix-flow` | Testes de regressão e review |
-| Não sei bem o que construir, o pedido é vago | `/chore-flow` | Descoberta, opções e plano |
+<p align="center">
+  <img src="assets/tres-fluxos.png" alt="Os três fluxos: feature-flow, fix-flow e chore-flow" width="100%">
+</p>
 
-Não sabe qual escolher? Se consegue escrever os critérios de aceite sozinho, `/feature-flow`. Se é um bug, `/fix-flow`. Caso contrário, `/chore-flow`.
+Na dúvida: se você consegue escrever os critérios de aceite sozinho, use `/feature-flow`. Se é um bug, `/fix-flow`. Caso contrário, `/chore-flow`.
 
-## Instalação
+---
 
-### Opção A: plugin (recomendada, o time recebe atualizações)
+## `>_` As cinco etapas
+
+<p align="center">
+  <img src="assets/flow.png" alt="Diagrama das cinco etapas e dos loops de correção" width="100%">
+</p>
+
+| # | Etapa | Quem faz | O que entrega |
+|---|---|---|---|
+| 01 | **Planejar** | Você, na sessão principal, com `df-plan-validator` | `.devflow/plan.md` validado contra o código real |
+| 02 | **Construir** | `df-builder` | Branch, código, PR com a descrição sempre atualizada |
+| 03 | **Testar** | `df-tester` | Propõe os testes, **pede sua permissão**, executa e documenta na PR |
+| 04 | **Revisar** | `df-reviewer` | Code review com achados BLOCKER, MAJOR, MINOR e NIT |
+| 05 | **Explicar** | `df-teacher` | Explicação técnica e user-friendly, com perguntas para fixar |
+
+---
+
+## `>_` Instalação
+
+### Como plugin (recomendado, o time recebe atualizações)
 No Claude Code:
 ```
 /plugin marketplace add kochx-tech/devflow
 /plugin install devflow@devflow
 ```
-Reinicie o Claude Code. Dependendo da versão, os comandos podem aparecer com prefixo do plugin (`/devflow:feature-flow`). Confira com `/skills`.
+Reinicie o Claude Code e confira com `/skills` e `/agents`. Dependendo da versão, os comandos podem aparecer com prefixo do plugin (`/devflow:feature-flow`).
 
-### Opção B: copiar para `~/.claude` (global) ou para o projeto
+### Copiando para o seu ambiente
 ```bash
 git clone https://github.com/kochx-tech/devflow.git
 cd devflow
 ./install.sh              # global, vale para todos os projetos
-./install.sh --project    # só no projeto atual (rode na raiz do projeto)
+./install.sh --project    # só no projeto atual (rode na raiz dele)
 ./install.sh --uninstall  # remove
 ```
-Reinicie o Claude Code e confira com `/agents` e `/skills`.
 
 ### Pré-requisitos
 - Claude Code atualizado (`claude update`)
-- GitHub CLI autenticado: `gh auth login` (os agentes abrem e editam PRs)
+- GitHub CLI autenticado: `gh auth login`
 - Um repositório git com remote no GitHub
 
-## Primeiro uso
+---
 
-1. (Opcional, recomendado) copie `templates/config.example.md` para `.devflow/config.md` no seu projeto e preencha comandos de build/teste/lint e convenções. Isso reduz muito leitura desnecessária.
-2. Abra o Claude Code na raiz do projeto. Para melhor planejamento: `/model opus`.
-3. Rode, por exemplo:
+## `>_` Primeiro uso
+
+1. **Opcional, recomendado:** copie `templates/config.example.md` para `.devflow/config.md` no seu projeto e preencha comandos de build, teste e lint, convenções e áreas críticas.
+2. Abra o Claude Code na raiz do projeto. Para um planejamento melhor: `/model opus`.
+3. Rode:
    ```
    /feature-flow Como lojista, quero filtrar pedidos por status na listagem...
    ```
-4. Responda às perguntas, aprove o plano, aprove os testes quando solicitado.
+4. Responda às perguntas, aprove o plano e aprove os testes quando solicitado.
 
-## O que fica no seu projeto
+---
+
+## `>_` Custo sob controle
+
+Modelo forte onde o erro é caro (planejar e revisar). Modelo barato onde a tarefa já está especificada (construir e testar).
+
+| Etapa | feature-flow | fix-flow | chore-flow |
+|---|---|---|---|
+| Plano | opus recomendado | sonnet ou opus | opus |
+| Validador de plano | sonnet | só em área crítica | opus |
+| Construtor | haiku | haiku ou sonnet | sonnet |
+| Testador | haiku (sonnet em L) | sonnet | sonnet |
+| Revisor | sonnet (opus em L) | opus | opus |
+| Professor | sonnet | sonnet | sonnet |
+
+Só sobe de modelo se o mesmo erro voltar 2 vezes ou se o agente avisar baixa confiança. Detalhes em [docs/modelos-e-custos.md](docs/modelos-e-custos.md).
+
+---
+
+## `>_` Segurança
+
+- Nenhum agente faz merge, force-push ou deploy sem pedido explícito.
+- O testador nunca executa nada antes da sua aprovação.
+- Revisor, professor e validador são somente leitura.
+- Limite de 3 ciclos de correção por etapa.
+
+---
+
+## `>_` O que fica no seu projeto
 
 | Arquivo | Conteúdo |
 |---|---|
@@ -80,39 +132,22 @@ Reinicie o Claude Code e confira com `/agents` e `/skills`.
 | `.devflow/fix.md` | diagnóstico e correção do `/fix-flow` |
 | Descrição da PR | diário vivo: plano, o que foi construído, testes, revisão |
 
-Sugestão: adicione `.devflow/plan.md`, `.devflow/fix.md` e `.devflow/discovery.md` ao `.gitignore` do projeto, ou versione-os se o time quiser rastrear decisões.
+---
 
-## Modelos e custo
-
-Padrões (ajustáveis, ver [docs/modelos-e-custos.md](docs/modelos-e-custos.md)):
-
-| Etapa | feature-flow | fix-flow | chore-flow |
-|---|---|---|---|
-| Plano (sessão principal) | opus recomendado | sonnet/opus | opus |
-| Validador de plano | sonnet | só em área crítica | opus |
-| Construtor | haiku | haiku ou sonnet | sonnet |
-| Testador | haiku (sonnet em L) | sonnet | sonnet |
-| Revisor | sonnet (opus em L) | opus | opus |
-| Professor | sonnet | sonnet | sonnet |
-
-Escalonamento: só sobe de modelo se o mesmo erro voltar 2 vezes ou o agente avisar baixa confiança.
-
-## Segurança
-
-- Nenhum agente faz merge, force-push ou deploy sem pedido explícito.
-- O testador nunca executa nada antes da sua aprovação.
-- Revisor, professor e validador são somente leitura.
-- Limite de 3 ciclos de correção; depois disso o fluxo para e pergunta a você.
-
-## Documentação
+## `>_` Documentação
 
 - [Arquitetura](docs/arquitetura.md): como orquestrador e subagentes se encaixam
 - [Fluxos em detalhe](docs/fluxos.md): cada etapa dos três fluxos
-- [Agentes](docs/agentes.md): papel, ferramentas e contrato de cada agente
+- [Agentes](docs/agentes.md): papel, ferramentas e contrato de cada um
 - [Modelos e custos](docs/modelos-e-custos.md): política de escolha e como ajustar
 - [Personalização](docs/personalizacao.md): config por projeto, trocar modelos, adicionar etapas
 - [Solução de problemas](docs/solucao-de-problemas.md)
 - [Contribuindo](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
-## Licença
-MIT
+---
+
+<p align="center">
+  <img src="assets/kochx-simbolo.svg" alt="KochX" width="56"><br>
+  <b>KochX Technologies</b><br>
+  <sub>Excelência como padrão. · <a href="https://kochx.com.br">kochx.com.br</a> · Licença MIT</sub>
+</p>
